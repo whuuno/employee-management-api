@@ -3,7 +3,7 @@ name = "employee-management-api"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "Your Name",email = "you@example.com"}
+    {name = "whuuno"}
 ]
 readme = "README.md"
 requires-python = ">=3.13"
@@ -12,11 +12,12 @@ dependencies = [
     "uvicorn[standard] (>=0.37.0,<0.38.0)",
     "sqlalchemy (>=2.0.43,<3.0.0)",
     "pydantic[email] (>=2.11.10,<3.0.0)",
-    "python-multipart (>=0.0.20,<0.0.21)"
+    "python-multipart (>=0.0.20,<0.0.21)",
+    "pydantic-settings (>=2.11.0,<3.0.0)"
 ]
 
 [tool.poetry]
-packages = [{include = "employee_management_api", from = "src"}]
+packages = [{include = "app", from = "src"}]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
