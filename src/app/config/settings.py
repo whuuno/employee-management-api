@@ -6,6 +6,9 @@ class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     APP_DESCRIPTION: str = "A comprehensive CRUD API for managing employee information"
     
+    # Database
+    DATABASE_URL: str = "sqlite:///./employees.db"
+    
     # API
     API_V1_PREFIX: str = "/api/v1"
     
