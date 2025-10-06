@@ -1,6 +1,8 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
 from datetime import datetime
 
+from app.database.connection import get_db
 from app.config.settings import settings
 
 router = APIRouter(tags=["Health & Monitoring"])
@@ -27,4 +29,16 @@ async def actuator_info():
         "build": {
             "timestamp": datetime.utcnow().isoformat()
         }
+    }
+
+@router.get("/actuator/metrics")
+async def actuator_metrics(db: Session = Depends(get_db)):
+    """Application metrics endpoint"""
+    total_employees = EmployeeController.get_employee_count(db)
+    return {
+        "database": {
+            "total_employees": total_employees,
+            "status": "connected"
+        },
+        "timestamp": datetime.utcnow().isoformat()
     }

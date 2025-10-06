@@ -1,3 +1,3 @@
-from app.routes import health
+from app.routes import employee, health
 
-__all__ = ["health"]
+__all__ = ["employee","health"]

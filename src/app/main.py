@@ -3,8 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 from app.config.settings import settings
-from app.routes import health
+from app.database.connection import create_tables
+from app.routes import employee, health
 
+# Create database tables
+create_tables()
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -29,6 +32,8 @@ app.add_middleware(
 
 # Include routers
 app.include_router(health.router)
+app.include_router(employee.router, prefix=settings.API_V1_PREFIX)
+
 
 @app.get("/", tags=["Root"])
 async def root():
